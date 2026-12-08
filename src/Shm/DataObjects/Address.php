@@ -63,11 +63,16 @@ class Address implements XmlDeserializable, XmlSerializable
 	 * bpost documents a maximum of 8 here, but accepts 9 in practice and the library has relied on
 	 * that since 3.7; see commits a7bdb27 and a97d061.
 	 *
+	 * The value is trimmed, and a box that is only whitespace is left out: the XSD requires at least
+	 * one character that is not a space and bpost refuses the whole order otherwise.
+	 *
 	 * @throws InvalidLengthException
 	 */
 	public function box(string|int $box): static
 	{
-		$this->box = Validate::maxLength('box', (string)$box, 9);
+		$box = trim((string)$box);
+
+		$this->box = $box === '' ? null : Validate::maxLength('box', $box, 9);
 
 		return $this;
 	}

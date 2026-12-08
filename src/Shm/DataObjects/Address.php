@@ -72,7 +72,7 @@ class Address implements XmlDeserializable, XmlSerializable
 	{
 		$box = trim((string)$box);
 
-		$this->box = $box === '' ? null : Validate::maxLength('box', $box, 9);
+		$this->box = $box !== '' ? Validate::maxLength('box', $box, 9) : null;
 
 		return $this;
 	}

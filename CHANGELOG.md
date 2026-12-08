@@ -1,5 +1,12 @@
 # Changelog
 
+### 2.0.1 - 2026-12-08
+
+#### Fixed
+
+* A box of only spaces is left out of the address instead of being sent. bpost requires at least
+  one character that is not a space and refused the whole order. The box is trimmed as well
+
 ### 2.0.0 - 2026-10-30
 
 #### Changed

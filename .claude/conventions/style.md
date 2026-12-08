@@ -75,6 +75,18 @@ Spell it out. `$flag === false`, not `!$flag`:
 if (static::$ignoring === false && mb_strlen($value) > $max)
 ```
 
+## Ternaries
+
+The good path goes first, the fallback second. Flip the condition rather than open on the
+fallback:
+
+```php
+$this->box = $box !== '' ? Validate::maxLength('box', $box, 9) : null;
+```
+
+not `$box === '' ? null : Validate::maxLength(...)`. Where neither branch is a fallback, as in
+`$amount === null ? static::basic() : static::additional($amount)`, either order stands.
+
 ## `final`
 
 Not by default. Only the reference package's exception classes are final; copying that onto every

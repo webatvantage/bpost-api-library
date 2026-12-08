@@ -107,6 +107,23 @@ class AddressTest extends ShmTestCase
 		new Address()->box('1234567890');
 	}
 
+	public function test_it_trims_the_box()
+	{
+		$this->assertSame('A', new Address()->box(' A ')->box);
+	}
+
+	/**
+	 * The XSD gives the box the pattern .*[^\s].*, so a blank box makes bpost refuse the whole
+	 * order rather than ignore the field.
+	 */
+	public function test_it_leaves_out_a_box_that_is_only_whitespace()
+	{
+		$address = new Address()->streetName('Muntcentrum')->number(1)->box(' ');
+
+		$this->assertNull($address->box);
+		$this->assertStringNotContainsString('<common:box', $this->serialise($address->toXml(...)));
+	}
+
 	public function test_it_round_trips_through_xml()
 	{
 		$xml = $this->parse(

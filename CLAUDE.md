@@ -20,6 +20,14 @@ Commit wording is the `dev-skills:git-commit` skill from the webatvantage plugin
 what must never be staged, and that committing is its own ask. Pull requests are
 `dev-skills:git-pull-request` and cutting a release is `dev-skills:github-release`.
 
+On top of those:
+
+- Commit straight to `main`. Consumers install a tag, not the branch. Open a topic branch or a
+  pull request only after asking.
+- Never stage `tests/phpunit-credentials.php`. Nothing loads it any more, but a copy holds account
+  credentials.
+- Never stage the tool caches: `.php-cs-fixer.cache`, `.phpunit.cache`, `.phpunit.result.cache`.
+
 ## Commands
 
 ```

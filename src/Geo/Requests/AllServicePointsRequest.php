@@ -67,7 +67,7 @@ class AllServicePointsRequest extends GeoRequest
 
 		$list = $xml->child('PickupPointList');
 
-		foreach ($list === null ? [] : $list->children('Point') as $point)
+		foreach ($list !== null ? $list->children('Point') : [] as $point)
 		{
 			$points[] = ServicePoint::fromXml($point);
 		}

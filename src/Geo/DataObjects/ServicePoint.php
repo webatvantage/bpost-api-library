@@ -96,8 +96,8 @@ class ServicePoint implements XmlDeserializable
 			closedTo: $xml->text('ClosedTo'),
 			note: $xml->text('Note', 'NOTE'),
 			services: $services,
-			openingHours: $hours === null ? new OpeningHours() : OpeningHours::fromXml($hours),
-			attributes: $attributes === null ? new Attributes() : Attributes::fromXml($attributes),
+			openingHours: $hours !== null ? OpeningHours::fromXml($hours) : new OpeningHours(),
+			attributes: $attributes !== null ? Attributes::fromXml($attributes) : new Attributes(),
 			distance: $distance,
 			pageUrl: $pageUrl,
 		);

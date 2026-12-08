@@ -62,7 +62,7 @@ class ApiExceptionFactory
 
 		$value = trim($first->textContent ?? '');
 
-		return $value === '' ? null : $value;
+		return $value !== '' ? $value : null;
 	}
 
 	protected static function fallbackMessage(int $statusCode, string $body): string

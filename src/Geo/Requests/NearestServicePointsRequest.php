@@ -100,7 +100,7 @@ class NearestServicePointsRequest extends GeoRequest
 
 		$list = $xml->child('PoiList');
 
-		foreach ($list === null ? [] : $list->children('Poi') as $entry)
+		foreach ($list !== null ? $list->children('Poi') : [] as $entry)
 		{
 			$record = $entry->child('Record');
 

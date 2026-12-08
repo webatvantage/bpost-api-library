@@ -122,7 +122,7 @@ class XmlElement extends Element
 	{
 		$value = trim($this->textContent ?? '');
 
-		return $value === '' ? null : $value;
+		return $value !== '' ? $value : null;
 	}
 
 	/**
@@ -161,7 +161,7 @@ class XmlElement extends Element
 	{
 		$value = $this->getAttribute($name);
 
-		return $value === null || trim($value) === '' ? null : trim($value);
+		return $value !== null && trim($value) !== '' ? trim($value) : null;
 	}
 
 	public function integerAttribute(string $name): ?int
